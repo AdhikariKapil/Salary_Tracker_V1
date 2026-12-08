@@ -1,5 +1,6 @@
 from typing import ClassVar
 
+from django.contrib.auth.models import AbstractUser
 from rest_framework.permissions import BasePermission, DjangoModelPermissions
 
 _ROLE_MODEL_REGISTRY: list[tuple[str, str]] = []
@@ -35,8 +36,9 @@ class StrictDjangoModelPermissions(DjangoModelPermissions):
 
 class IsSuperAdminOrReadOnly(BasePermission):
     def has_permission(self, request, view):
-        if not request.user or not request.user.is_authenticated:
+        user = request.user
+        if not isinstance(user, AbstractUser):
             return False
         if request.method in ("GET", "HEAD", "OPTIONS"):
             return True
-        return request.user.is_superuser
+        return bool(user.is_superuser)

@@ -36,8 +36,8 @@ class TimeStampedSoftDeleteModel(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     deleted_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
-    objects = SoftDeleteManager
-    all_objects = AllObjectManager
+    objects = SoftDeleteManager()
+    all_objects = AllObjectManager()
 
     class Meta:
         abstract = True

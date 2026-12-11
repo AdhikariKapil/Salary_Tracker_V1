@@ -17,7 +17,7 @@ def fill(context: dict, config: dict) -> dict:
     user_id = context.get("user_id")
     year = context.get("year")
     month = context.get("month")
-    if noto(user_id and year and month):
+    if not (user_id and year and month):
         return {"block_type": BLOCK_TYPE, "payslip": None}
 
     payslip = Payslip.objects.filter(user_id=user_id, year=year, month=month).first()

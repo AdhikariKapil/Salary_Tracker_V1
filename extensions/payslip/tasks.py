@@ -50,7 +50,7 @@ def send_payslip_email(*, payslip_id: str) -> dict:
     if payslip.emailed_at is not None:
         return {"status": "already_sent", "payslip_number": payslip.payslip_number}
 
-    # simulated email dispatch (logs cleanly in worker outpu)
+    # simulated email dispatch (logs cleanly in worker output)
     logger.info(
         "Sending payslip %s to %s (gross=%s)",
         payslip.payslip_number,

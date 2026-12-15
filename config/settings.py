@@ -182,7 +182,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Snowberry V2 — Salary Tracker API",
+    "TITLE": "Salary Tracker API",
     "DESCRIPTION": "Internal Salary Tracker (50-30-20 system) built on Snowberry V2 architecture.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,

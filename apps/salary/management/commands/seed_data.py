@@ -10,7 +10,7 @@ from django.db import transaction
 
 from apps.salary.models import SalaryRecord
 from apps.salary.services import create_salary_record
-from common.drf_permissions import get_registered_role_model
+from common.drf_permissions import get_registered_role_models
 
 User = get_user_model()
 
@@ -82,7 +82,7 @@ class Command(BaseCommand):
 
         # Dynamically discovered extension model permissions (e.g., ('payslip', 'payslip'))
         ext_perms: list[Permission] = []
-        for app_label, model_name in get_registered_role_model():
+        for app_label, model_name in get_registered_role_models():
             ext_perms.extend(self._get_model_permissions(app_label, model_name))
 
         all_managed_perms = salary_perms + ext_perms

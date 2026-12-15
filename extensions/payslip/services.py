@@ -5,7 +5,6 @@ from django.db.models import Sum
 
 from apps.salary.models import SalaryRecord
 from extensions.payslip.models import Payslip
-from extensions.payslip.tasks import send_payslip_email
 
 
 @transaction.atomic
@@ -52,6 +51,7 @@ def generate_payslip_for_user(*, user_id: int, year: int, month: int) -> Payslip
             "line_items": line_items,
         },
     )
+    from extensions.payslip.tasks import send_payslip_email
 
     transaction.on_commit(lambda: send_payslip_email.delay(payslip_id=str(payslip.id)))
     return payslip

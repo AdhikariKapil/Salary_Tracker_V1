@@ -39,12 +39,14 @@ class Payslip(TimeStampedSoftDeleteModel):
     emailed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        ordering = ("-year", "-month", "-created_at")
-        constraints = UniqueConstraint(
-            fields=["user", "year", "month"],
-            condition=Q(deleted_at__isnull=True),
-            name="uq_active_payslip_user_ym",
-        )
+        ordering = ["-year", "-month", "-created_at"]
+        constraints = [
+            UniqueConstraint(
+                fields=["user", "year", "month"],
+                condition=Q(deleted_at__isnull=True),
+                name="uq_active_payslip_user_ym",
+            ),
+        ]
 
     def __str__(self) -> str:
         return f"{self.payslip_number} ({self.user_id})"

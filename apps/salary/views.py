@@ -80,7 +80,7 @@ class SalaryRecordListCreateView(APIView):
 
 class SalaryRecordDetailView(APIView):
     permission_classes = SalaryRecordPermission
-    queryset = SalaryRecord.objects.non()
+    queryset = SalaryRecord.objects.none()
 
     def _get_object(self, request, pk):
         obj = get_object_or_404(SalaryRecord.objects.select_related("user"), pk=pk)
@@ -138,6 +138,5 @@ class MonthlySalarySummaryView(APIView):
             month=query_serializer.validated_data["month"],
         )
         return success_response(
-            data=data,
-            message="Monthly 50-30-20 summary retrieved.",
+            data=data, message="Monthly 50-30-20 summary retrieved."
         )

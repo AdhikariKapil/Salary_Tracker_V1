@@ -59,15 +59,17 @@ class SalaryRecord(TimeStampedSoftDeleteModel):
     notes = models.TextField(blank=True, default="")
 
     class Meta:
-        ordering = ("-year", "-month", "-created_at")
-        indexes = (
+        ordering = ["-year", "-month", "-created_at"]
+        indexes = [
             models.Index(fields=["user", "year", "month"], name="idx_salary_user_ym"),
-        )
-        constraints = UniqueConstraint(
-            fields=["user", "employer_name", "year", "month"],
-            condition=Q(deleted_at__isnull=True),
-            name="uq_active_salary_user_employer_ym",
-        )
+        ]
+        constraints = [
+            UniqueConstraint(
+                fields=["user", "employer_name", "year", "month"],
+                condition=Q(deleted_at__isnull=True),
+                name="uq_active_salary_user_employer_ym",
+            ),
+        ]
 
     def __str__(self) -> str:
         return (

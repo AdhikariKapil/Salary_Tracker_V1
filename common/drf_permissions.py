@@ -16,7 +16,7 @@ def register_role_model(
         _ROLE_MODEL_REGISTRY.append(pair)
 
 
-def get_registered_role_model() -> list[tuple[str, str]]:
+def get_registered_role_models() -> list[tuple[str, str]]:
     return list(_ROLE_MODEL_REGISTRY)
 
 
